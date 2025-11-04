@@ -189,10 +189,13 @@ Your Arduino should send data to the backend API using HTTP POST requests.
 
 **Endpoint**: `http://localhost:5000/api/data`
 
+**Required Headers**:
+- `Content-Type: application/json`
+- `X-API-Key: YOUR_USER_ID` (for authentication)
+
 **Required Data**:
 ```json
 {
-  "userId": "user_id_from_registration",
   "wasteType": "dry",
   "weight": 250
 }
@@ -209,8 +212,8 @@ const char* ssid = "Your_WiFi_SSID";
 const char* password = "Your_WiFi_Password";
 const char* serverUrl = "http://YOUR_COMPUTER_IP:5000/api/data";
 
-// Replace with actual user ID from your database
-String userId = "USER_ID_HERE";
+// API Key (Your User ID) - acts as authentication
+String apiKey = "USER_ID_HERE";
 
 void setup() {
   Serial.begin(115200);
@@ -230,9 +233,9 @@ void sendWasteData(String wasteType, int weight) {
     
     http.begin(client, serverUrl);
     http.addHeader("Content-Type", "application/json");
+    http.addHeader("X-API-Key", apiKey);
     
     StaticJsonDocument<200> doc;
-    doc["userId"] = userId;
     doc["wasteType"] = wasteType;
     doc["weight"] = weight;
     
@@ -303,14 +306,16 @@ After registering a user, you can get the user ID by:
 
 **POST** `/api/data`
 - Receive waste data from Arduino
-- Body: `{ "userId": "string", "wasteType": "dry|wet|metal", "weight": number }`
+- Headers: `X-API-Key: <user_id>` (required for authentication)
+- Body: `{ "wasteType": "dry|wet|metal", "weight": number }`
 
 **GET** `/api/history/:userId`
 - Get last 5 transactions for a user
+- Headers: `Authorization: Bearer <token>` (required for authentication)
 
 ## 🎯 Reward System Logic
 
-- **Points Calculation**: 100g of waste = 1 point
+- **Points Calculation**: 100g of waste = 1 point (proportional, e.g., 250g = 2.5 points)
 - **Balance Calculation**: 100 points = ₹5
 - **Automatic Update**: Dashboard refreshes every 5 seconds
 

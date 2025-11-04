@@ -15,8 +15,8 @@ const char* password = "Your_WiFi_Password";
 // IMPORTANT: Replace with your computer's IP address
 const char* serverUrl = "http://192.168.1.100:5000/api/data";
 
-// User ID from registration
-String userId = "REPLACE_WITH_YOUR_USER_ID";
+// API Key (Your User ID from registration) - acts as authentication
+String apiKey = "REPLACE_WITH_YOUR_USER_ID";
 
 // Sensor pins
 const int moistureSensorPin = A0;
@@ -111,10 +111,10 @@ void sendToServer(String wasteType, int weight) {
     
     http.begin(client, serverUrl);
     http.addHeader("Content-Type", "application/json");
+    http.addHeader("X-API-Key", apiKey);
     
     // Create JSON payload
     StaticJsonDocument<200> doc;
-    doc["userId"] = userId;
     doc["wasteType"] = wasteType;
     doc["weight"] = weight;
     
@@ -173,8 +173,8 @@ int readWeight() {
 ```bash
 curl -X POST http://localhost:5000/api/data \
   -H "Content-Type: application/json" \
+  -H "X-API-Key: YOUR_USER_ID" \
   -d '{
-    "userId": "YOUR_USER_ID",
     "wasteType": "dry",
     "weight": 250
   }'
@@ -183,11 +183,12 @@ curl -X POST http://localhost:5000/api/data \
 ### Using Postman:
 1. Method: POST
 2. URL: `http://localhost:5000/api/data`
-3. Headers: `Content-Type: application/json`
+3. Headers: 
+   - `Content-Type: application/json`
+   - `X-API-Key: YOUR_USER_ID`
 4. Body (raw JSON):
 ```json
 {
-  "userId": "YOUR_USER_ID",
   "wasteType": "dry",
   "weight": 250
 }

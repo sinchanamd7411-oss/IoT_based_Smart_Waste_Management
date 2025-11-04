@@ -2,7 +2,7 @@ const Transaction = require('../models/Transaction');
 const User = require('../models/User');
 
 const calculatePoints = (weight) => {
-  return Math.floor(weight / 100);
+  return weight / 100;
 };
 
 const calculateBalance = (totalPoints) => {
@@ -13,8 +13,13 @@ const receiveData = async (req, res) => {
   try {
     const { userId, wasteType, weight } = req.body;
 
-    if (!userId || !wasteType || !weight) {
-      return res.status(400).json({ message: 'Please provide userId, wasteType, and weight' });
+    if (!wasteType || !weight) {
+      return res.status(400).json({ message: 'Please provide wasteType and weight' });
+    }
+
+    const user = req.user || await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
     }
 
     const validWasteTypes = ['dry', 'wet', 'metal'];
@@ -25,16 +30,11 @@ const receiveData = async (req, res) => {
     const points = calculatePoints(weight);
 
     const transaction = await Transaction.create({
-      userId,
+      userId: user._id,
       wasteType: wasteType.toLowerCase(),
       weight,
       points,
     });
-
-    const user = await User.findById(userId);
-    if (!user) {
-      return res.status(404).json({ message: 'User not found' });
-    }
 
     user.totalPoints += points;
     user.balance = calculateBalance(user.totalPoints);
@@ -56,6 +56,10 @@ const receiveData = async (req, res) => {
 const getHistory = async (req, res) => {
   try {
     const { userId } = req.params;
+
+    if (req.user._id.toString() !== userId) {
+      return res.status(403).json({ message: 'Access denied. You can only view your own history.' });
+    }
 
     const transactions = await Transaction.find({ userId })
       .sort({ date: -1 })
