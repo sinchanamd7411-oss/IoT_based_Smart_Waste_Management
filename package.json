@@ -1,0 +1,12 @@
+{
+  "name": "smart-waste-management",
+  "version": "1.0.0",
+  "description": "IoT-based Smart Waste Management System - MERN Stack",
+  "scripts": {
+    "info": "node -e \"console.log('\\n========================================\\nSmart Waste Management System\\n========================================\\n\\nThis project is designed for VS Code development.\\n\\nTo export and run locally:\\n1. Download this project\\n2. See EXPORT_TO_VSCODE.md for setup\\n3. See SETUP_INSTRUCTIONS.md for commands\\n\\nProject Structure:\\n- backend/ - Node.js + Express API\\n- frontend/ - React + Vite UI\\n\\nFull instructions in README.md\\n========================================\\n')\"",
+    "install-all": "cd backend && npm install && cd ../frontend && npm install"
+  },
+  "keywords": ["iot", "waste-management", "mern", "react", "nodejs", "mongodb"],
+  "author": "",
+  "license": "ISC"
+}
