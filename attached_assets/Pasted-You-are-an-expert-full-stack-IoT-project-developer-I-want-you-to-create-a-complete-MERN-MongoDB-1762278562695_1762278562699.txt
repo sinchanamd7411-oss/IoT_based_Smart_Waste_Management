@@ -1,0 +1,115 @@
+You are an expert full-stack IoT project developer.
+
+I want you to create a complete MERN (MongoDB, Express.js, React, Node.js) web application for my final year IoT project named **“IoT-based Smart Waste Management System”**.
+
+🟢 PROJECT OVERVIEW:
+We are developing both hardware and software parts:
+- Hardware: A smart bin with 3 compartments — **Dry, Wet, and Metal**.
+- Sensors (connected to Arduino): 
+  - **Moisture sensor** for wet waste
+  - **Inductive proximity sensor** for metal waste
+  - **IR sensor** for dry waste
+  - **Load cell** for weight measurement
+- The Arduino IDE sends the data (waste type + weight) to the backend server via serial communication or Wi-Fi (HTTP request).
+
+🟢 SOFTWARE FUNCTIONALITY:
+1. **Frontend (React + Vite):**
+   - Home Page with system overview
+   - User Login / Register page
+   - Dashboard page showing:
+     - User name
+     - Detected waste type (coming from backend)
+     - Weight of waste
+     - Reward points earned (e.g., 100g = 1 point)
+     - Total balance
+     - Last 5 transactions (date, waste type, weight, points)
+   - Responsive and simple UI (Tailwind CSS)
+
+2. **Backend (Node.js + Express):**
+   - API endpoints:
+     - `/api/register` – create user
+     - `/api/login` – user login
+     - `/api/data` – receive data from Arduino (wasteType, weight)
+     - `/api/reward` – calculate reward points and update database
+     - `/api/history/:userId` – get last 5 transactions
+   - Connect to MongoDB (Mongoose)
+   - Store users, transactions, and reward points.
+   - Verify waste data coming from Arduino, compute points, and send updated data to frontend.
+
+3. **Hardware Interaction (Arduino):**
+   - The Arduino identifies waste type using sensors.
+   - Measures the weight via load cell.
+   - Sends a JSON data packet like:
+     ```
+     {
+       "wasteType": "metal",
+       "weight": 250
+     }
+     ```
+     to the backend via serial or HTTP.
+
+4. **Reward Logic:**
+   - 100g = 1 point
+   - 100 points = ₹5 redeemable
+   - Display updated balance on the user’s dashboard.
+
+5. **Additional Features (optional):**
+   - Admin login to view all users and total waste collected.
+   - Chart.js for visualizing user statistics.
+
+🟢 TECHNICAL REQUIREMENTS:
+- Frontend: React + Vite + Tailwind CSS
+- Backend: Node.js + Express + MongoDB + CORS enabled
+- Database: MongoDB Atlas (or local MongoDB)
+- Communication: REST API between frontend & backend
+- Simple `.env` configuration for MongoDB connection
+
+🟢 FOLDER STRUCTURE:
+smart-waste-management/
+│
+├── frontend/
+│ ├── src/
+│ │ ├── components/
+│ │ │ ├── Navbar.jsx
+│ │ │ ├── Login.jsx
+│ │ │ ├── Dashboard.jsx
+│ │ │ └── HistoryTable.jsx
+│ │ ├── App.jsx
+│ │ ├── main.jsx
+│ │ ├── styles/
+│ │ │ ├── main.css
+│ │ │ └── colors.css
+│ │ └── assets/
+│ ├── index.html
+│ ├── vite.config.js
+│ └── package.json
+│
+├── backend/
+│ ├── server.js
+│ ├── routes/
+│ │ ├── userRoutes.js
+│ │ └── dataRoutes.js
+│ ├── models/
+│ │ ├── User.js
+│ │ └── Transaction.js
+│ ├── controllers/
+│ │ ├── userController.js
+│ │ └── dataController.js
+│ ├── config/
+│ │ └── db.js
+│ └── package.json
+│
+└── README.md
+
+sql
+Copy code
+
+🟢 GOAL:
+Generate clean, working code for both frontend and backend.
+The backend should start with `npm start`.
+The frontend should start with `npm run dev`.
+
+Make sure:
+- Frontend and backend are properly connected.
+- When Arduino sends wasteType and weight, the dashboard updates automatically.
+- Include sample `.env` file and installation steps in README.md.
