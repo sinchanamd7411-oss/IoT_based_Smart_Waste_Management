@@ -390,7 +390,7 @@ npm run build
 
 ## 📄 License
 
-This project is created for educational purposes as a final year IoT project.
+This project is created for educational purposes as a mini project which based on IoT.
 
 ## 🤝 Support
 
